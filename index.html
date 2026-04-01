@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Загрузка...</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f4f4f4; /* Светлый фон для правдоподобности */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Видео скрыто и растянуто */
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover; /* Растягивает видео без искажений */
+            display: none;
+            z-index: 9999;
+        }
+
+        /* Стилизация плашки куки */
+        #cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cookie-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-accept {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-settings {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cookie-banner">
+        <div class="cookie-text">
+            Мы используем файлы cookie, чтобы обеспечить вам наилучший опыт работы на нашем сайте. Продолжая просмотр, вы соглашаетесь с нашей политикой конфиденциальности.
+        </div>
+        <div class="buttons">
+            <button class="btn btn-settings" onclick="startPrank()">Настройки</button>
+            <button class="btn btn-accept" onclick="startPrank()">Принять всё</button>
+        </div>
+    </div>
+
+    <video id="prankVideo" playsinline>
+        <source src="https://raw.githubusercontent.com/pavel000kuzmin-collab/Video-/main/video.mp4" type="video/mp4">
+
+    </video>
+
+    <script>
+        const video = document.getElementById('prankVideo');
+        const banner = document.getElementById('cookie-banner');
+
+        function startPrank() {
+            // Пытаемся развернуть на весь экран
+            const docElm = document.documentElement;
+            if (docElm.requestFullscreen) {
+                docElm.requestFullscreen();
+            } else if (docElm.webkitRequestFullscreen) { /* Safari */
+                docElm.webkitRequestFullscreen();
+            }
+
+            // Прячем баннер и запускаем видео
+            banner.style.display = 'none';
+            video.style.display = 'block';
+            
+            video.play().catch(error => {
+                console.log("Ошибка воспроизведения: ", error);
+            });
+        }
+    </script>
+</body>
+</html>
