@@ -11,23 +11,21 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #f4f4f4; /* Светлый фон для правдоподобности */
+            background-color: #f4f4f4; 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        /* Видео скрыто и растянуто */
         video {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            object-fit: cover; /* Растягивает видео без искажений */
+            object-fit: cover; /
             display: none;
             z-index: 9999;
         }
 
-        /* Стилизация плашки куки */
         #cookie-banner {
             position: fixed;
             bottom: 20px;
@@ -99,20 +97,18 @@
         const banner = document.getElementById('cookie-banner');
 
         function startPrank() {
-            // Пытаемся развернуть на весь экран
             const docElm = document.documentElement;
             if (docElm.requestFullscreen) {
                 docElm.requestFullscreen();
-            } else if (docElm.webkitRequestFullscreen) { /* Safari */
+            } else if (docElm.webkitRequestFullscreen) { 
                 docElm.webkitRequestFullscreen();
             }
 
-            // Прячем баннер и запускаем видео
             banner.style.display = 'none';
             video.style.display = 'block';
             
             video.play().catch(error => {
-                console.log("Ошибка воспроизведения: ", error);
+                console.log("Ошибка: ", error);
             });
         }
     </script>
